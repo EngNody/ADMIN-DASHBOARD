@@ -30,7 +30,7 @@ const ColorModeContext = createContext({ toggleColorMode: () => {} });
 
 export default function MiniDrawer() {
 
-  const [open, setOpen] = React.useState(false);
+  const [open, setOpen] = useState(false);
 
   const handleDrawerOpen = () => {
     setOpen(true);

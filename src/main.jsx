@@ -17,8 +17,8 @@ import Calendar from "./pages/Calendar/Calendar";
 import Help from "./pages/Help/Help";
 import BarChart from "./pages/BarChart/BarChart";
 import PieChart from "./pages/PieChart/PieChart";
-import Time from "./pages/Time/Time";
-import Map from "./pages/Map/Map.jsx";
+import Geography from "./pages/Map/Geography.jsx";
+import LineChart from "./pages/Line/LineChart";
 
 
 const router = createBrowserRouter(
@@ -33,12 +33,25 @@ const router = createBrowserRouter(
       <Route path="/Help" element={<Help/>} /> 
       <Route path="/BarChart" element={<BarChart/>} /> 
       <Route path="/PieChart" element={<PieChart/>} /> 
-      <Route path="/Time" element={<Time/>} /> 
-      <Route path="/Map" element={<Map/>} /> 
+      <Route path="/LineChart" element={<LineChart/>} /> 
+      <Route path="/Geography" element={<Geography/>} /> 
       {/* تقدر تضيف باقي الصفحات هنا */}
     </Route>
   )
 );
+
+
+// لمنع تحذيرات مكتبه nivo داخل console
+const consoleError = console.error;
+console.error = (...args) => {
+  if (
+    typeof args[0] === "string" &&
+    args[0].includes("Support for defaultProps will be removed")
+  ) {
+    return; // تجاهل التحذير ده فقط
+  }
+  consoleError(...args);
+};
 
 
 ReactDOM.createRoot(document.getElementById("root")).render(

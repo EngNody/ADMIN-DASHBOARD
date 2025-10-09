@@ -11,7 +11,6 @@ import { Stack } from '@mui/material';
   // FAQ
 export default function Help() {
 
-
     const [expanded, setExpanded] = useState(false);
 
   const handleChange = (panel) => (event, isExpanded) => {
@@ -21,7 +20,8 @@ export default function Help() {
   
 
   return (
-     <Stack direction={"column"} gap={2}>
+    <div style={{width:"90vw"}}>
+     <Stack direction={"column"} gap={2} sx={{margin:"auto",width:"80%"}}>
       <Accordion  defaultExpanded >
         
         <AccordionSummary
@@ -177,5 +177,6 @@ export default function Help() {
         </AccordionDetails>
       </Accordion>
     </Stack>
+    </div>
   )
 }

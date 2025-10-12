@@ -43,7 +43,7 @@ const NotFound = () => {
         <Typography variant="h2" sx={{ fontWeight: "bold", mb: 1,color: theme.palette.mode }}>
           Oops! 404
         </Typography>
-        <Typography variant="h6" sx={{ color: "#ccc", mb: 4, color: theme.palette.mode }}>
+        <Typography variant="h6" sx={{ mb: 4, color: theme.palette.mode }}>
           الصفحة اللي بتدور عليها مش موجودة 💔
         </Typography>
       </motion.div>

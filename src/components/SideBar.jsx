@@ -1,3 +1,7 @@
+
+
+// AI codes without rebeat lists
+
 import {
   Avatar,
   Divider,
@@ -8,6 +12,7 @@ import {
   ListItemIcon,
   ListItemText,
   styled,
+  Tooltip,
   Typography,
   useTheme,
 } from "@mui/material";
@@ -57,6 +62,7 @@ const closedMixin = (theme) => ({
 
 // ✅ Drawer Styled Component بشكل صحيح بدون "variants"
 const Drawer = styled(MuiDrawer, { shouldForwardProp: (prop) => prop !== 'open' })(
+  // @ts-ignore
   ({ theme, open }) => ({
     width: drawerWidth,
     flexShrink: 0,
@@ -111,7 +117,7 @@ export default function SideBar({ handleDrawerClose, open }) {
   const location = useLocation();
 
   return (
-    <Drawer variant="permanent" open={open}>
+    <Drawer variant="permanent" open={open} sx={{overflow:"hidden"}}>
       <DrawerHeader>
         <IconButton onClick={handleDrawerClose}>
           {theme.direction === "rtl" ? <ChevronRight /> : <ChevronLeft />}
@@ -162,9 +168,14 @@ export default function SideBar({ handleDrawerClose, open }) {
       {/* رسم القوائم */}
       {menuGroups.map((group, index) => (
         <React.Fragment key={index}>
+
           <List>
             {group.map((item) => (
               <ListItem key={item.path} disablePadding sx={{ display: "block" }}>
+              
+              {/* <Tooltip title={open=== false ?item.text:null} placement="left"> */}
+              <Tooltip title={open ?null:item.text} placement="left">
+               
                 <ListItemButton
                   onClick={() => navigate(item.path)}
                   sx={{
@@ -197,6 +208,9 @@ export default function SideBar({ handleDrawerClose, open }) {
                     }}
                   />
                 </ListItemButton>
+
+              </Tooltip>
+
               </ListItem>
             ))}
           </List>
@@ -220,7 +234,7 @@ export default function SideBar({ handleDrawerClose, open }) {
 
 
 
-
+// Ali codes with rebeat lists
 
 
 // import { Avatar, Divider, IconButton, List, ListItem, ListItemButton, ListItemIcon, ListItemText, styled, Typography, useTheme } from '@mui/material'
@@ -345,11 +359,15 @@ export default function SideBar({ handleDrawerClose, open }) {
 
 //         <Divider />
 
+// =============1==========================
 
 //         <List>
 //           {Array1.map((item) => (
 //             <ListItem key={item.path} disablePadding sx={{ display: 'block' }}>
-//               <ListItemButton
+
+//                   <Tooltip title={open ?null:item.text} placement="left">
+
+//             <ListItemButton
 
 //             onClick={() => {navigate(item.path)}}
 
@@ -400,18 +418,27 @@ export default function SideBar({ handleDrawerClose, open }) {
 //                   ]}
 //                 />
 //               </ListItemButton>
+
+              // </Tooltip>
+
 //             </ListItem>
 //           ))}
 //         </List>
 
+// =============1==========================
+
 
 //         <Divider />
 
+// =============2==========================
 
 //         <List>
 //           {Array2.map((item) => (
 //             <ListItem key={item.path} disablePadding sx={{ display: 'block' }}>
-//               <ListItemButton
+
+//     <Tooltip title={open ?null:item.text} placement="left">
+
+//                <ListItemButton
 //                  onClick={() => navigate(item.path)}
 //                 sx={[
 //                   {
@@ -460,16 +487,25 @@ export default function SideBar({ handleDrawerClose, open }) {
 //                   ]}
 //                 />
 //               </ListItemButton>
+
+//                          </Tooltip>
+
 //             </ListItem>
 //           ))}
 //         </List>
 
+// =============2==========================
+
 //         <Divider />
 
+// =============3==========================
 
 //         <List>
 //           {Array3.map((item) => (
 //             <ListItem key={item.path} disablePadding sx={{ display: 'block' }}>
+
+//               <Tooltip title={open ?null:item.text} placement="left">
+
 //               <ListItemButton
 //                onClick={() => navigate(item.path)}
 //                 sx={[
@@ -519,9 +555,14 @@ export default function SideBar({ handleDrawerClose, open }) {
 //                   ]}
 //                 />
 //               </ListItemButton>
+
+//               </Tooltip>
+
 //             </ListItem>
 //           ))}
 //         </List>
+// =============3==========================
+
 
 //       </Drawer>
 

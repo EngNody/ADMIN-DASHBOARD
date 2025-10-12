@@ -5,19 +5,19 @@ import {data} from "./data.jsx"
 import { Box, useTheme } from '@mui/material';
 
 
-export default function bar() {
+export default function bar({isDashboard = false}) {
       const theme = useTheme();
     
   return (
     <div>
-        <Box sx={{height:"75vh", width: '90vw'}} >
+        <Box sx={{height:isDashboard?"300px":"75vh", width:isDashboard?"450px": '90vw'}} >
       <ResponsiveBar /* or Bar for fixed dimensions */
         data={data}
         indexBy="country"
         keys={["burger", "kebab", "donut", "hotdog"]} // 🟢 ضيفي الأعمدة اللي في data
         margin={{ top: 50, right: 130, bottom: 50, left: 60 }}
         axisBottom={{ legend: 'country', legendOffset: 32 }}
-        axisLeft={{ legend: 'food', legendOffset: -40 }}
+        // axisLeft={{ legend: 'food', legendOffset: -40 }}
         labelSkipWidth={12}
         labelSkipHeight={12}
         colors={{ scheme: 'pink_yellowGreen' }}
@@ -32,8 +32,8 @@ export default function bar() {
                 itemHeight: 16
             }
         ]}
-        axisBottom={{ legend: 'country (indexBy)', legendOffset: 40 }}
-        axisLeft={{ legend: 'food', legendOffset: -55 }}
+        axisBottom={{ legend:isDashboard?null: 'country (indexBy)', legendOffset: 40 }}
+        axisLeft={{ legend: isDashboard?null:'food', legendOffset: -55 }}
         // axisLeft={{ legend: 'Salary/Month', legendOffset: -55 }}
         margin={{ top: 50, right: 130, bottom: 50, left: 60 }}
         theme={{
@@ -137,7 +137,7 @@ export default function bar() {
         }
     },
     "tooltip": {
-        "wrapper": {},
+        // "wrapper": {},
         "container": {
             "background":theme.palette.primary.contrastText,
             "color": theme.palette.text.primary,

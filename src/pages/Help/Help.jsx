@@ -5,6 +5,7 @@ import AccordionSummary from '@mui/material/AccordionSummary';
 import Typography from '@mui/material/Typography';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import { Stack } from '@mui/material';
+import HeaderTitle from "../../components/HeaderTitle";
 
 
 
@@ -21,6 +22,8 @@ export default function Help() {
 
   return (
     <div style={{width:"90vw"}}>
+      <HeaderTitle title={"FAQ"} />
+
      <Stack direction={"column"} gap={2} sx={{margin:"auto",width:"80%"}}>
       <Accordion  defaultExpanded >
         

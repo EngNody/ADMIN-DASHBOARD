@@ -9,7 +9,7 @@
     "jsx": "react-jsx",
     "moduleResolution": "Node",
     "allowJs": true,
-    "checkJs": false,
+    "checkJs": true,
     "skipLibCheck": true,
     "resolveJsonModule": true,
     "isolatedModules": true,

@@ -5,6 +5,8 @@ import { Button, IconButton, Snackbar, Stack, useTheme } from "@mui/material";
 import { useForm } from "react-hook-form";
 import CloseIcon from "@mui/icons-material/Close";
 import Alert from "./../../../node_modules/@mui/material/esm/Alert/Alert";
+import HeaderTitle from "../../components/HeaderTitle";
+
 
 const regEmail =
   /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
@@ -84,6 +86,9 @@ export default function Person() {
 
   return (
     <Box sx={{ width: "90vw", height: "100%" }}>
+
+      <HeaderTitle title={"Profile"} />
+
       <Box
         onSubmit={handleSubmit(onSubmit)}
         component="form"

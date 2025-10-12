@@ -11,8 +11,7 @@ import { useState, useMemo } from 'react';
 import { createContext } from 'react';
 import { getTheme } from './Theme';
 import { Outlet } from 'react-router-dom';
-
-
+import "./index.css";
 
 
 const DrawerHeader = styled('div')(({ theme }) => ({
@@ -67,9 +66,9 @@ export default function MiniDrawer() {
 
   return (
 
-        <ThemeProvider theme={theme}>
+        <ThemeProvider theme={theme}  >
 
-    <Box sx={{ display: 'flex' }}>
+    <Box sx={{ display: 'flex',    justifyContent: "center",overflow:"hidden" }}>
       <CssBaseline />
 
       <TopBar open={open} handleDrawerOpen={handleDrawerOpen} toggleColorMode={toggleColorMode}/>
@@ -77,7 +76,9 @@ export default function MiniDrawer() {
       <SideBar  open={open} handleDrawerClose={handleDrawerClose} />
 
 {/* for examble */}
-  <div style={{ padding: 20 }}>
+  <div 
+  // style={{ padding: 15 }}
+  >
 <DrawerHeader/>
 <Outlet/>
 

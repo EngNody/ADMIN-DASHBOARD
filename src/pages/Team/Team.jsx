@@ -6,6 +6,7 @@ import { rows } from './data';
 // import data from './data.jsx';
 import { Typography } from '@mui/material';
 import { AdminPanelSettingsOutlined, LockOpenOutlined, SecurityOutlined } from '@mui/icons-material';
+import HeaderTitle from "../../components/HeaderTitle";
 
 
 
@@ -69,6 +70,9 @@ export default function Team() {
     
 
   <Box sx={{height:"620px",width:"90vw",mx:"auto !important"}} >
+
+    <HeaderTitle title={"Team"} />
+
   
         <DataGrid rows={rows} 
   // @ts-ignore

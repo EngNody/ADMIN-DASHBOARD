@@ -8,9 +8,11 @@ import interactionPlugin from '@fullcalendar/interaction'
 import { INITIAL_EVENTS, createEventId } from './event-utils'
 import { Paper, Stack } from '@mui/material'
 import  "./index.css";
+import HeaderTitle from "../../components/HeaderTitle";
 
 
-function renderEventContent(eventInfo) {
+
+function renderEventContent(eventInfo,title) {
   return (
     <>
       <b>{eventInfo.timeText}</b>
@@ -22,6 +24,7 @@ function renderEventContent(eventInfo) {
 function Sidebar({ weekendsVisible, handleWeekendsToggle, currentEvents }) {
   return (
   // <Paper>
+
       <div className='demo-app-sidebar'>
         <div className='demo-app-sidebar-section'>
           <h2>Instructions</h2>
@@ -108,7 +111,11 @@ export default function Calendar() {
 
   return (
  <div className='father-demo'>
+
+<HeaderTitle title={"Calender"} />
+
    <div className='demo-app'>
+
        <Sidebar
          weekendsVisible={weekendsVisible}
          handleWeekendsToggle={handleWeekendsToggle}

@@ -11,7 +11,7 @@ export default function Dashboard(title) {
 
   return (
     <div
-    //  style={{width:"90%",margin:"auto",maxWidth:"75%",overflow:"hidden",border: '2px solid red'}}
+     style={{padding:"0 20px"}}
      >
 
 

@@ -5,22 +5,23 @@ import { data } from "./data";
 
 
 
-export default function pie() {
+export default function pie({isDashboard = false}) {
   const theme = useTheme();
     
   return (
     <div>
-      <Box sx={{height:"75vh", width: '90vw'}}>
+      <Box sx={{height:isDashboard?"250px":"75vh", width:isDashboard?"320px":'90vw' }}>
+
       <ResponsivePie
         data={data}
-        margin={{ top: 40, right: 80, bottom: 80, left: 80 }}
-        innerRadius={0.5}
+        margin={isDashboard? {top:20,right:20,bottom:20,left:20}   : { top:40, right: 80, bottom: 80, left: 80} }
+        innerRadius={isDashboard?0.7:0.5}
         padAngle={0.7}
         cornerRadius={3}
         activeOuterRadiusOffset={8}
         colors={{ scheme: 'pink_yellowGreen' }}
         borderWidth={1}
-            enableArcLinkLabels={true}
+        enableArcLinkLabels={isDashboard?false:true}
         animate={true}                // ✅ خليها true بس بشكل صريح
         motionConfig="gentle"         // ✅ متوافقة مع النسخة دي
         
@@ -31,7 +32,10 @@ export default function pie() {
         arcLinkLabelsColor={{ from: 'color' }}
         arcLabelsSkipAngle={10}
         arcLabelsTextColor={{ from: 'color', modifiers: [['darker', 2]] }}
-        legends={[
+        
+        
+        legends={isDashboard? [] : 
+        [
           {
             anchor: 'bottom',
             direction: 'row',
@@ -41,6 +45,9 @@ export default function pie() {
             symbolShape: 'circle'
           }
         ]}
+
+
+
        theme={{
     // "background": "#ffffff",
     "text": {
@@ -87,6 +94,8 @@ export default function pie() {
             "strokeWidth": 1
         }
     },
+
+
     "legends": {
         "title": {
             "text": {
@@ -142,7 +151,7 @@ export default function pie() {
         }
     },
     "tooltip": {
-        "wrapper": {},
+        // "wrapper": {},
         "container": {
             "background":theme.palette.primary.contrastText,
             "color": theme.palette.text.primary,
@@ -157,7 +166,7 @@ export default function pie() {
 
 // Search properties...
 }}
-        motionConfig="gentle" // ✨ حركة ناعمة
+        // motionConfig="gentle" // ✨ حركة ناعمة
       />
       </Box>
     </div>

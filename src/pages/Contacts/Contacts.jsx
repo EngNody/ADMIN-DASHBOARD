@@ -30,6 +30,8 @@ import SearchIcon from '@mui/icons-material/Search';
 import Typography from '@mui/material/Typography';
 import { rows , columns } from './data';
 import { Box } from '@mui/material';
+import HeaderTitle from "../../components/HeaderTitle";
+
 // import { Toolbar, ToolbarButton } from '@mui/x-data-grid';
 
 
@@ -198,6 +200,8 @@ export default function Contact() {
 
   return (
      <Box sx={{height:"620px",width:"90vw",mx:"auto !important"}} >
+
+<HeaderTitle title={"Contacts"} />
 
 
       <DataGrid  rows={rows} 

@@ -6,6 +6,9 @@ import {
   Route,
   RouterProvider,
 } from "react-router-dom";
+import "./index.css";
+
+
 
 import App from "./App";        // ملف الـ Root الأساسي
 import Dashboard from "./pages/Dashboard/Dashboard"; // مثال لصفحة داخلية
@@ -19,10 +22,12 @@ import BarChart from "./pages/BarChart/BarChart";
 import PieChart from "./pages/PieChart/PieChart";
 import Geography from "./pages/Map/Geography.jsx";
 import LineChart from "./pages/Line/LineChart";
+import NotFound from "./pages/notfound/Notfound";
 
 
 const router = createBrowserRouter(
   createRoutesFromElements(
+
     <Route path="/" element={<App />}>
       <Route index element={<Dashboard />} /> 
       <Route path="/Team" element={<Team/>} /> 
@@ -35,7 +40,13 @@ const router = createBrowserRouter(
       <Route path="/PieChart" element={<PieChart/>} /> 
       <Route path="/LineChart" element={<LineChart/>} /> 
       <Route path="/Geography" element={<Geography/>} /> 
+      {/* path="/Geography" correct*/}
+      {/* path="Geography" correct*/}
       {/* تقدر تضيف باقي الصفحات هنا */}
+
+
+       <Route path="*" element={<NotFound/>} /> 
+
     </Route>
   )
 );

@@ -5,23 +5,26 @@ import  geo  from "./world_countries";
 import { data } from "./data"
 
 
-export default function Map() {
+export default function Map({isDashboard =false}) {
     const theme=useTheme()
   
   return (
-<div style={{height:"580px", width: '95vw',margin:"-20px", margin: 0, padding: 0}}>
+<div 
+// style={{height:isDashboard?"300px":"580px", width: isDashboard?"370px":'95vw',margin:"-20px", margin: 0, padding: 0}}
+style={{maxHeight:isDashboard?"300px":"580px", minWidth: isDashboard?"370px":'95vw',margin:"-20px", margin: 0, padding: 0}}
+>
       <Box   
       sx={{height:"1200px", width: '100%', alignItems: "center",
     "& canvas, & svg": {
       margin: 0,
       padding: 0,
       display: "block",
-      border: '2px solid red'
+    //   border: '2px solid red'
     }}}>
           <ResponsiveChoropleth /* or Choropleth for fixed dimensions */
           data={data}
           features={geo.features}
-          margin={{ top: 0, right: 0, bottom: 0, left: 0 }}
+          margin={{ top:isDashboard?-340: -180, right: 0, bottom: 0, left: 0 }}
           colors="RdYlBu"
           domain={[0, 1000000]}
           unknownColor="#666666"
@@ -29,18 +32,20 @@ export default function Map() {
           valueFormat=".2s"
           // enableGraticule={true}
           // graticuleLineColor="#dddddd"
-            projectionScale={180} // 🔥 عدّلي الرقم ده لتكبير/تصغير الخريطة
+            projectionScale={isDashboard?70:120} // 🔥 عدّلي الرقم ده لتكبير/تصغير الخريطة
         projectionTranslation={[0.45, 0.43]} // 🔥 يعدّل تمركز الخريطة داخل المساحة
         projectionRotation={[0, 0, 0]} // ممكن تستخدميه لتدويرها لو حبيتي
           borderWidth={0.5}
           borderColor="#152538"
-          legends={[
+          legends={
+            isDashboard?  [] :
+            [
               {
                   anchor: 'bottom-left',
                   direction: 'column',
                   justify: true,
                   translateX: 20,
-                  translateY: -650,
+                  translateY: -750,
                   itemsSpacing: 0,
                   itemWidth: 94,
                   itemHeight: 18,
@@ -50,6 +55,7 @@ export default function Map() {
                   symbolSize: 18
               }
           ]}
+
         theme={{
     // "background": "#ffffff",
     "text": {

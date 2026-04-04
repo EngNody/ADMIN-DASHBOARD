@@ -1,156 +1,161 @@
-
-import React from 'react'
-import { ResponsiveLine } from '@nivo/line'
-import { Box, useTheme } from '@mui/material'
-import {data} from './data'
-
+import React from "react";
+import { ResponsiveLine } from "@nivo/line";
+import { Box, useTheme } from "@mui/material";
+import { data } from "./data";
 
 
-export default function Line() {
-  const theme=useTheme()
+export default function Line({isDashboard=false}) {
+  const theme = useTheme();
   return (
-    <Box sx={{height:"75vh", width: '90vw'}}>
-        <ResponsiveLine /* or Line for fixed dimensions */
+    <Box sx={{ height: isDashboard? "280px" : "78vh", width: "90vw" }}>
+
+      <ResponsiveLine /* or Line for fixed dimensions */
         data={data}
         margin={{ top: 50, right: 110, bottom: 50, left: 60 }}
-        yScale={{ type: 'linear', min: 'auto', max: 'auto', stacked: true, reverse: false }}
+        yScale={{
+          type: "linear",
+          min: "auto",
+          max: "auto",
+          stacked: true,
+          reverse: false,
+        }}
         curve="catmullRom"
-        axisBottom={{ legend: 'transportation', legendOffset: 36 }}
-        axisLeft={{ legend: 'count', legendOffset: -40 }}
+        axisBottom={{ legend:isDashboard?null: "transportation", legendOffset: 36 }}
+        axisLeft={{  legend:isDashboard?null: "count", legendOffset: -40 }}
         pointSize={10}
-        pointColor={{ theme: 'background' }}
+        pointColor={{ theme: "background" }}
         pointBorderWidth={2}
-        pointBorderColor={{ from: 'seriesColor' }}
+        pointBorderColor={{ from: "seriesColor" }}
         pointLabelYOffset={-12}
         enableTouchCrosshair={true}
         useMesh={true}
         legends={[
-            {
-                anchor: 'bottom-right',
-                direction: 'column',
-                translateX: 100,
-                itemWidth: 80,
-                itemHeight: 22,
-                symbolShape: 'circle'
-            }
+          {
+            anchor: "bottom-right",
+            direction: "column",
+            translateX: 100,
+            itemWidth: 80,
+            itemHeight: 22,
+            symbolShape: "circle",
+          },
         ]}
-           theme={{
-    // "background": "#ffffff",
-    "text": {
-        "fontSize": 11,
-        "fill": theme.palette.text.primary,
-        "outlineWidth": 0,
-        "outlineColor": "#ffffff"
-    },
-    // الخط الطولي الكبير والخط العرضي
-    "axis": {
-        "domain": {
-            "line": {
-                "stroke": "#7777773b",
-                "strokeWidth": 1
-            }
-        },
-        // العنوانين
-        "legend": {
-            "text": {
-                "fontSize": 12,
-                "fill": theme.palette.info.main,
-                "outlineWidth": 0,
-                "outlineColor": "#ffffff"
-            }
-        },
-        // سنون العناصر
-        "ticks": {
-            "line": {
-                "stroke": "#777777",
-                "strokeWidth": 1
+        theme={{
+          // "background": "#ffffff",
+          text: {
+            fontSize: 11,
+            fill: theme.palette.text.primary,
+            outlineWidth: 0,
+            outlineColor: "#ffffff",
+          },
+          // الخط الطولي الكبير والخط العرضي
+          axis: {
+            domain: {
+              line: {
+                stroke: "#7777773b",
+                strokeWidth: 1,
+              },
             },
-            // لون اسماء العناصر
-            "text": {
-                "fontSize": 11,
-                "fill": theme.palette.text.primary,
+            // العنوانين
+            legend: {
+              text: {
+                fontSize: 12,
+                fill: theme.palette.info.main,
+                outlineWidth: 0,
+                outlineColor: "#ffffff",
+              },
+            },
+            // سنون العناصر
+            ticks: {
+              line: {
+                stroke: "#777777",
+                strokeWidth: 1,
+              },
+              // لون اسماء العناصر
+              text: {
+                fontSize: 11,
+                fill: theme.palette.text.primary,
                 // "outlineWidth": 0,
                 // "outlineColor": "#ffffff"
-            }
-        }
-    },
-    "grid": {
-        "line": {
-            "stroke": "#dddddd18",
-            "strokeWidth": 1
-        }
-    },
-    "legends": {
-        "title": {
-            "text": {
-                "fontSize": 11,
-                "fill": theme.palette.text.primary,
-                "outlineWidth": 0,
-                "outlineColor": "#ffffff"
-            }
-        },
-        "text": {
-            "fontSize": 11,
-            "fill": theme.palette.text.primary,
-            "outlineWidth": 0,
-            "outlineColor": "#ffffff"
-        },
-        "ticks": {
-            "line": {},
-            "text": {
-                "fontSize": 10,
-                "fill": theme.palette.text.primary,
-                "outlineWidth": 0,
-                "outlineColor": "#ffffff"
-            }
-        }
-    },
-    "annotations": {
-        "text": {
-            "fontSize": 13,
-            "fill": theme.palette.text.primary,
-            "outlineWidth": 2,
-            "outlineColor": "#ffffff",
-            "outlineOpacity": 1
-        },
-        "link": {
-            "stroke": "#000000",
-            "strokeWidth": 1,
-            "outlineWidth": 2,
-            "outlineColor": "#ffffff",
-            "outlineOpacity": 1
-        },
-        "outline": {
-            "stroke": "#000000",
-            "strokeWidth": 2,
-            "outlineWidth": 2,
-            "outlineColor": "#ffffff",
-            "outlineOpacity": 1
-        },
-        "symbol": {
-            "fill": "#000000",
-            "outlineWidth": 2,
-            "outlineColor": "#ffffff",
-            "outlineOpacity": 1
-        }
-    },
-    "tooltip": {
-        "wrapper": {},
-        "container": {
-            "background":theme.palette.primary.contrastText,
-            "color": theme.palette.text.primary,
-            "fontSize": 12
-        },
-        "basic": {},
-        "chip": {},
-        "table": {},
-        "tableCell": {},
-        "tableCellValue": {}
-    }
+              },
+            },
+          },
+          grid: {
+            line: {
+              stroke: "#dddddd18",
+              strokeWidth: 1,
+            },
+          },
+          legends: {
+            title: {
+              text: {
+                fontSize: 11,
+                fill: theme.palette.text.primary,
+                outlineWidth: 0,
+                outlineColor: "#ffffff",
+              },
+            },
+            text: {
+              fontSize: 11,
+              fill: theme.palette.text.primary,
+              outlineWidth: 0,
+              outlineColor: "#ffffff",
+            },
+            ticks: {
+              line: {},
+              text: {
+                fontSize: 10,
+                fill: theme.palette.text.primary,
+                outlineWidth: 0,
+                outlineColor: "#ffffff",
+              },
+            },
+          },
+          annotations: {
+            text: {
+              fontSize: 13,
+              fill: theme.palette.text.primary,
+              outlineWidth: 2,
+              outlineColor: "#ffffff",
+              outlineOpacity: 1,
+            },
+            link: {
+              stroke: "#000000",
+              strokeWidth: 1,
+              outlineWidth: 2,
+              outlineColor: "#ffffff",
+              outlineOpacity: 1,
+            },
+            outline: {
+              stroke: "#000000",
+              strokeWidth: 2,
+              outlineWidth: 2,
+              outlineColor: "#ffffff",
+              outlineOpacity: 1,
+            },
+            symbol: {
+              fill: "#000000",
+              outlineWidth: 2,
+              outlineColor: "#ffffff",
+              outlineOpacity: 1,
+            },
+          },
+          tooltip: {
+            // wrapper: {},
+            container: {
+              background: theme.palette.primary.contrastText,
+              color: theme.palette.text.primary,
+              fontSize: 12,
+            },
+            basic: {},
+            chip: {},
+            table: {},
+            tableCell: {},
+            tableCellValue: {},
+          },
 
-// Search properties...
-}}
-    />
+          // Search properties...
+        }}
+      />
     </Box>
-  )
+  );
 }
